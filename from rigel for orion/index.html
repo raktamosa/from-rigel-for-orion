@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="universe-canvas"></canvas>
+
+    <header class="topbar">
+        <div class="chip chapter">
+            <span class="dot"></span>
+            <span id="chapter-label">Bab 1</span>
+        </div>
+
+        <nav class="chip dots" aria-label="Navigasi bab">
+            <button class="nav-dot active" data-goto="1" aria-label="Bab 1"></button>
+            <button class="nav-dot" data-goto="2" aria-label="Bab 2"></button>
+            <button class="nav-dot" data-goto="3" aria-label="Bab 3"></button>
+        </nav>
+
+        <div class="audio-wrap">
+            <button id="audio-toggle" class="chip audio" data-on="music: on" data-off="music: off" aria-label="Putar atau hentikan lagu">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <span id="audio-text">music</span>
+        </button>
+        <div class="chip volume">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                </svg>
+                <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume lagu">
+            </div>
+        </div>
+    </header>
+
+    <audio id="lagu" src="music/Troye Sivan.mp3" data-volume="0.4" loop preload="none"></audio>
+    <audio id="sfx-tombol" data-volume="0.7" preload="auto"></audio>
+    <audio id="sfx-bintang" data-volume="0.8" preload="auto"></audio>
+    <audio id="sfx-warp" data-volume="0.8" preload="auto"></audio>
+
+    <div id="wish-toast" class="toast" role="status">
+        <p id="wish-toast-quote" class="toast-quote"></p>
+    </div>
+
+    <section id="page-1" class="page active" data-chapter="Bab 1">
+        <div class="stack">
+            <h1></h1>
+
+            <p class="lead">Semesta itu luas, tapi <span class="accent">orbitku</span> selalu menuju <span class="accent">kamu.</span> </p>
+
+            <div id="ignite-stage" class="ignite-stage" role="button" tabindex="0" aria-label="Tekan dan tahan inti cahaya">
+                <div class="orbit-track">
+                    <div id="star-a" class="orbit-star a"></div>
+                    <div id="star-b" class="orbit-star b"></div>
+                </div>
+
+                <svg class="progress-ring" viewBox="0 0 170 170" aria-hidden="true">
+                    <circle class="ring-track" cx="85" cy="85" r="75"/>
+                    <circle id="ring-fill" class="ring-fill" cx="85" cy="85" r="75"/>
+                </svg>
+
+                <div class="ignite-core">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>tahan</span>
+                </div>
+            </div>
+
+            <p id="ignite-status" class="status" data-holding="Tahan terus..." data-done="Pegangan yaa...">Tahan sampai orbit kita bertemu... </p>
+
+        </div>
+    </section>
+
+    <section id="page-2" class="page" data-chapter="Bab 2">
+        <canvas id="constellation-canvas"></canvas>
+
+        <div class="page-head">
+            <h2>Bintang Kita</h2>
+            <p id="constellation-hint" class="hint">
+                <span class="hint-idle">Sentuh bintangnya (<span id="star-counter">0</span>/5)</span>
+                <span class="hint-done">Sudah terhubung semua</span>
+            </p>
+        </div>
+
+        <div id="memory-modal" class="modal">
+            <div class="card">
+                <button class="close" data-action="close" aria-label="Tutup">&times;</button>
+
+                <div class="photo">
+                    <img id="memory-photo" alt="">
+                </div>
+
+                <p id="memory-date" class="card-date"></p>
+                <h3 id="memory-title"></h3>
+                <p id="memory-story" class="card-story"></p>
+
+                <div class="card-actions">
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn" data-action="wish">Bintang jatuh</button>
+            <button class="btn btn-primary" data-goto="3">Lanjut</button>
+        </div>
+    </section>
+
+    <section id="page-3" class="page" data-chapter="Bab 3">
+        <div class="stack">
+            <svg class="rasi" viewBox="-100 -40 200 120" aria-hidden="true">
+                <path class="rasi-line" d="M-83 -23 L-48 29 L0 62 L48 29 L83 -23 L0 -11 Z"/>
+
+                <circle class="rasi-halo rasi-s1" cx="-83" cy="-23" r="12"/>
+                <circle class="rasi-core rasi-s1" cx="-83" cy="-23" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s2" cx="-48" cy="29" r="12"/>
+                <circle class="rasi-core rasi-s2" cx="-48" cy="29" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s3" cx="0" cy="62" r="12"/>
+                <circle class="rasi-core rasi-s3" cx="0" cy="62" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s4" cx="48" cy="29" r="12"/>
+                <circle class="rasi-core rasi-s4" cx="48" cy="29" r="3.5"/>
+
+                <circle class="rasi-halo rasi-s5" cx="83" cy="-23" r="12"/>
+                <circle class="rasi-core rasi-s5" cx="83" cy="-23" r="3.5"/>
+            </svg>
+
+            <h2>Surat Untukmu</h2>
+            <p class="hint">Usap untuk membuka</p>
+
+            <div class="scratch-box">
+                <canvas id="scratch-canvas" data-label="Usap di sini"></canvas>
+
+                <div class="letter">
+                    <p class="letter-to">Untuk Orion</p>
+                    <p class="letter-body">Dua bulan sudah bersamamu, Orion. Dan seperti Rigel yang selamanya jadi bagian dari rasimu, aku akan tetap bersinar di sisimu. Selamat dua bulan, semestaku. ✦</p>
+                    <p class="letter-sign">Rigel</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="btn" href="https://t.me/alquarius" target="_blank" rel="noopener">Hubungi aku</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="memory-data" hidden>
+        <article class="memory-item">
+            <img src="picture/cp 1.jpeg" alt="Pertama ketemu">
+            <span class="memory-date">Bellatrix</span>
+            <h3>Titik Temu Orbit Kita</h3>
+            <p>Seperti pertama kali menemukan rasi Orion di langit malam, sejak bertemu kamu, mataku tak lagi mencari bintang lain.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/cp 2.jpg" alt="Tawamu">
+            <span class="memory-date">Saiph</span>
+            <h3>Gravitasimu</h3>
+            <p>Sepasang mata teduh selembut nebula, dan aku terjerat gravitasinya, tak mampu lagi berpaling.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/cp 3.jpeg" alt="Tempat pulang">
+            <span class="memory-date">Betelgeuse</span>
+            <h3>Nyala Betelgeuse</h3>
+            <p>Seperti Betelgeuse di bahu rasi Orion, rinduku merah membara, terus menyala tanpa bisa diredam.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/cp 4.jpg" alt="Rencana kita">
+            <span class="memory-date">Mintaka</span>
+            <h3>Rasi Kita</h3>
+            <p>Dalam aksara kalbu yang belum terucap, rasa ini tumbuh seperti bintang yang lahir dari debu kosmik, perlahan ditempa waktu.</p>
+        </article>
+
+        <article class="memory-item">
+            <img src="picture/cp 5.jpg" alt="Sampai sekarang">
+            <span class="memory-date">Alnilam</span>
+            <h3>Hingga Bintang Terakhir Padam</h3>
+            <p>Enam puluh malam bersinar di rasi yang sama, seperti Rigel yang setia di kaki rasi Orion. Biarkan aku tetap jadi bagian dari langitmu.</p>
+        </article>
+    </div>
+
+   <ul id="wish-data" hidden>
+    <li>“Dari semua bintang jatuh, kamu satu-satunya permohonanku.”</li>
+    <li>“Kamu adalah tabrakan kosmik paling indah dalam hidupku.”</li>
+    <li>“Sejauh apa pun aku mengembara di galaksi, kamu tetap orbit tempatku pulang.”</li>
+</ul>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
